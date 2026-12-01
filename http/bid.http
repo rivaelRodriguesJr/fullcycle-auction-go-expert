@@ -1,0 +1,26 @@
+@host = http://localhost:8081
+@auctionId = 655f2c11-df5e-4f77-9705-9f9c147f70a6
+@userId = 00000000-0000-0000-0000-000000000000
+
+### Create bid (201)
+POST {{host}}/bid
+Content-Type: application/json
+
+{
+  "user_id": "{{userId}}",
+  "auction_id": "{{auctionId}}",
+  "amount": 150.50
+}
+
+### Create bid - invalid body (400)
+POST {{host}}/bid
+Content-Type: application/json
+
+{
+  "user_id": "abc",
+  "auction_id": "{{auctionId}}",
+  "amount": -1
+}
+
+### List bids for auction
+GET {{host}}/bid/{{auctionId}}

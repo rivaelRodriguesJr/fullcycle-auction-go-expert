@@ -1,0 +1,42 @@
+@host = http://localhost:8081
+@auctionId = 00000000-0000-0000-0000-000000000000
+
+### Create auction (201)
+POST {{host}}/auctions
+Content-Type: application/json
+
+{
+  "product_name": "Vintage Camera",
+  "category": "Electronics",
+  "description": "Film camera in great working condition",
+  "condition": 1
+}
+
+### Create auction - invalid body (400)
+POST {{host}}/auctions
+Content-Type: application/json
+
+{
+  "product_name": "",
+  "category": "x",
+  "description": "short",
+  "condition": 9
+}
+
+### List auctions by status (0 = Active, 1 = Completed)
+GET {{host}}/auctions?status=0
+
+### List auctions with filters
+GET {{host}}/auctions?status=0&category=Electronics&productName=camera
+
+### List auctions - invalid status (400)
+GET {{host}}/auctions?status=abc
+
+### Find auction by id (replace @auctionId with an id from the list)
+GET {{host}}/auctions/{{auctionId}}
+
+### Find auction by id - invalid uuid (400)
+GET {{host}}/auctions/not-a-uuid
+
+### Find winning bid for auction
+GET {{host}}/auction/winner/{{auctionId}}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Auctions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Auctions</h1>
+    <div id="current-user">No user</div>
+  </header>
+
+  <div id="message" hidden></div>
+
+  <main>
+    <section id="user-section">
+      <h2>User</h2>
+      <form id="user-form">
+        <input name="name" placeholder="Your name" required>
+        <button>Create user</button>
+      </form>
+    </section>
+
+    <section id="auctions-section">
+      <h2>Auctions</h2>
+      <form id="filter-form" class="row">
+        <select name="status">
+          <option value="0">Active</option>
+          <option value="1">Completed</option>
+        </select>
+        <input name="category" placeholder="Category">
+        <input name="productName" placeholder="Product name">
+        <button>Search</button>
+      </form>
+      <ul id="auction-list" class="list"></ul>
+
+      <details>
+        <summary>New auction</summary>
+        <form id="auction-form" class="stack">
+          <input name="product_name" placeholder="Product name" required>
+          <input name="category" placeholder="Category" required>
+          <textarea name="description" placeholder="Description (min. 10 chars)" required></textarea>
+          <select name="condition">
+            <option value="0">New</option>
+            <option value="1">Used</option>
+            <option value="2">Refurbished</option>
+          </select>
+          <button>Create auction</button>
+        </form>
+      </details>
+    </section>
+
+    <section id="detail-section" hidden>
+      <h2 id="detail-title"></h2>
+      <p id="detail-info"></p>
+      <h3>Winning bid</h3>
+      <p id="winning-bid">None yet</p>
+      <form id="bid-form" class="row">
+        <input name="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required>
+        <button>Place bid</button>
+      </form>
+      <small>New bids can take up to ~20s to appear (they are saved in batches).</small>
+      <h3>Bids</h3>
+      <ul id="bid-list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

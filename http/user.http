@@ -1,0 +1,24 @@
+@host = http://localhost:8081
+@userId = 00000000-0000-0000-0000-000000000000
+
+### Create user (201, returns the new id)
+POST {{host}}/user
+Content-Type: application/json
+
+{
+  "name": "Alice"
+}
+
+### Create user - invalid body (400)
+POST {{host}}/user
+Content-Type: application/json
+
+{
+  "name": "A"
+}
+
+### Find user by id (replace @userId with an existing user's id)
+GET {{host}}/user/{{userId}}
+
+### Find user by id - invalid uuid (400)
+GET {{host}}/user/not-a-uuid
